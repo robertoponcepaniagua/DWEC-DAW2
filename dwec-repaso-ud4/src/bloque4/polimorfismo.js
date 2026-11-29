@@ -15,7 +15,18 @@ export function describir(r) {
 //        { normal: 50, urgente: 78 }. Sin instanceof, sin if de tipos y sin mirar el constructor:
 //        cada reparación ya sabe su tipo y su total.
 export function facturaPorTipo(reparaciones) {
-  
+  const dicc = {}
+  for (const reparacion of reparaciones) {
+    const tipo = reparacion.tipo
+    
+    dicc[tipo] = (dicc[tipo] ?? 0) + reparacion.total
+  }
+
+  for (const [tipo, importe] of Object.entries(dicc)) {
+    dicc[tipo] = Number(importe.toFixed(2));
+  }
+
+  return dicc
 }
 
 // ➕ ✍️ 3 · OPCIONAL, para ir a por nota (no cuenta en el total).

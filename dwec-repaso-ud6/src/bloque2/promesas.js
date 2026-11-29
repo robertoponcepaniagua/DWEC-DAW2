@@ -77,5 +77,16 @@ export function conTiempoLimite(promesa, ms) {
 //        Si fallan TODOS, se rechaza con new ErrorTaller("Ningún proveedor responde", { pieza }).
 //        Un proveedor que falla NO estropea a los demás: ¿Promise.all o Promise.allSettled?
 export function compararProveedores(pieza, proveedores) {
-  throw new Error("Sin hacer");
+  // const exitos = []
+  // const errores = []
+  // const promesas =  []
+
+
+  // for (const [key , fn] of Object.entries(proveedores)) {
+  //   const promesa = fn(pieza)
+  //   promesas.push(promesa)
+  // }
+
+
+  // TODO: no entiendo está función , revisarla más tarde 
 }

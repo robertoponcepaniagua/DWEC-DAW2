@@ -18,13 +18,15 @@ export class ErrorTaller extends Error {
 //   new ErrorEstado(7, "lista")       → name "ErrorEstado",        datos { id: 7, estado: "lista" }
 export class ErrorMecanicoLleno extends ErrorTaller {
   constructor(mecanico, max) {
-    throw new Error("Sin hacer");
+    super("Mecánico lleno", { mecanico, max });
+    this.name = "ErrorMecanicoLleno"
   }
 }
 
 export class ErrorEstado extends ErrorTaller {
   constructor(id, estado) {
-    throw new Error("Sin hacer");
+    super("Error Estado", { id, estado });
+    this.name = "ErrorEstado"
   }
 }
 
@@ -32,6 +34,7 @@ export class ErrorEstado extends ErrorTaller {
 //   new ErrorRevision(id, revisadas, fallos) → name "ErrorRevision", datos { id, revisadas, fallos }
 export class ErrorRevision extends ErrorTaller {
   constructor(id, revisadas, fallos) {
-    throw new Error("Sin hacer");
+    super("Error Revisión", {id, revisadas, fallos});
+    this.name = "ErrorRevision"
   }
 }
