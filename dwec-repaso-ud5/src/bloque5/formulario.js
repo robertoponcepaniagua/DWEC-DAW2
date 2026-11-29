@@ -33,7 +33,15 @@ export function leerAlta(form) {
 //        - null → "Indica las horas"
 //        - NaN, menos de 0.5, más de 40 o que no vaya de media en media (2.3) → "Entre 0,5 y 40 horas, de media en media"
 export function errorDeHoras(horas) {
-  throw new Error("Sin hacer");
+  if (horas === null) {
+    return "Indica las horas"
+  }
+
+  if (Number.isNaN(horas) || horas < 0.5 || horas > 40 || horas % 0.5 !== 0) {
+    return "Entre 0,5 y 40 horas, de media en media"
+  }
+
+  return "";
 }
 
 // ✍️ TU TURNO ─────────────────────────────────────────────────────────────────

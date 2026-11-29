@@ -31,11 +31,14 @@ export class Mecanico {
   //   ErrorMecanicoLleno(nombre, max) SIN añadir nada.
   // liberar(id): quita ese id (si no lo tiene, no pasa nada).
   asignar(reparacion) {
-    throw new Error("Sin hacer");
+    if (this.#trabajos.size >= this.max) {
+      throw new ErrorMecanicoLleno(this.nombre, this.max)
+    }
+    this.#trabajos.add(reparacion.id)
   }
 
-  liberar(id) {
-    throw new Error("Sin hacer");
+  liberar(id) {    
+    this.#trabajos.delete(id)
   }
 }
 

@@ -6,6 +6,11 @@ import { ErrorEstado } from "./errores.js";
 export const PRECIO_HORA = 25;
 
 export class Reparacion {
+  #estado
+  #horas
+
+  static #siguienteId = 1;
+
   // ✍️ BLOQUE 2 · Clases ──────────────────────────────────────────────────────────
   // 🪜 constructor(cliente, bici, horas, { id, entrada } = {})
   //      cliente y bici: textos, guardados SIN espacios al principio y al final. Si no son texto o están vacíos
@@ -21,7 +26,45 @@ export class Reparacion {
   //      static desdeLinea("Ana; Orbea Alma; 1.5") → new Reparacion("Ana", "Orbea Alma", 1.5).
   //      Los trozos, sin espacios; las horas, convertidas a número. Las líneas malas las rechaza el constructor.
   constructor(cliente, bici, horas, { id, entrada } = {}) {
-    throw new Error("Sin hacer");
+    if (typeof cliente !== "string" || cliente.trim() === "") {
+        throw new TypeError("Cliente no valido");
+    }
+
+    if (typeof bici !== "string" || bici.trim() === "") {
+        throw new TypeError("Bici no valida");
+    }
+
+    if (Number.isInteger(id)) {
+      Math.max(id, this.CONTADOR)
+      this.id = id
+      Reparacion.#siguienteId = Math.max(id + 1, Reparacion.#siguienteId)
+    } else if (id === undefined) {
+      this.id = Reparacion.#siguienteId
+      Reparacion.#siguienteId = this.id + 1
+    } else {
+      throw new TypeError("Id no valido")
+    }
+    this.cliente = cliente.trim()
+    this.bici = bici.trim()
+    this.#horas = horas
+    this.entrada = entrada
+  }
+
+  get horas() {
+    return this.#horas
+  }
+
+  set horas(horas) {
+    if (typeof horas !== "number" && Number.isNaN(horas)) {
+      throw new TypeError("Horas no validas")
+    }
+
+    if (Number.isInteger(horas) || Number.isFinite(horas)) {
+      if (horas <= 0) {
+        throw new RangeError("Horas no validas"); 
+      }
+    }
+    this.#horas = horas
   }
 
   static desdeLinea(linea) {
@@ -38,11 +81,11 @@ export class Reparacion {
   // ✍️ 3 · get total() → horas × PRECIO_HORA + la suma de los precios de las piezas, redondeado a 2 decimales
   //      (un número, no un texto).
   get estado() {
-    throw new Error("Sin hacer");
+    return this.#estado
   }
 
   anadirPieza(nombre, precio) {
-    throw new Error("Sin hacer");
+
   }
 
   get piezas() {
