@@ -30,14 +30,42 @@ export function textoAAsignaciones(texto) {
 //        - lo guardado no es JSON válido (alguien lo ha tocado desde las DevTools): ¡que no reviente!
 //        Un 0, un "" o un false guardados SÍ son valores válidos.
 export function leerJSON(storage, clave, porDefecto) {
-  throw new Error("Sin hacer");
+  // storage es un objeto de alamacenamiento
+  // clave nombre del dato que hay que recuperar
+  // porDefecto valor por defecto que hay que devolver
+  
+  const aux = storage.getItem(clave)
+
+  if (!aux) {
+    // aquí utilizo el truthy falsy si no hay nada pues devolvemso el pordefecto
+    return porDefecto;
+  }
+
+  try {
+    const texto = JSON.parse(aux)
+
+    return texto ?? porDefecto
+  } catch (error) {
+    return porDefecto;
+  }
 }
 
 // ✍️ 2 · Lo que devolvería un toJSON() de Reparacion: un objeto PLANO con todo lo necesario para reconstruirla.
 //        { tipo, id, cliente, bici, horas, entrada: la fecha en texto ISO (toISOString), estado, piezas }
 //        (JSON.stringify(reparacion) solo ve las propiedades públicas: sin estado, ni piezas, ni tipo)
 export function reparacionAJSON(reparacion) {
-  throw new Error("Sin hacer");
+  // cliente, bici, horas, { id, entrada } = {}
+  return {
+    tipo: reparacion.tipo,
+    id: reparacion.id,
+    cliente: reparacion.cliente,
+    bici: reparacion.bici,
+    horas: Number(reparacion.horas),
+    id: reparacion.id,
+    entrada: reparacion.entrada.toISOString(),
+    estado: reparacion.estado,
+    piezas: reparacion.piezas
+  }
 }
 
 // ✍️ 3 · La fábrica inversa (el «static desde(datos)» de la UD6): de esos datos planos, otra vez una instancia.
@@ -45,7 +73,30 @@ export function reparacionAJSON(reparacion) {
 //        - conserva el id y la fecha de entrada (el constructor admite { id, entrada });
 //        - vuelve a añadir sus piezas, y recupera el estado con empezar() / terminar() (estado no se puede asignar).
 export function reparacionDesdeJSON(datos) {
-  throw new Error("Sin hacer");
+  let reparacion;
+  try {
+    if (datos.tipo === "urgente") {
+      reparacion = new ReparacionUrgente(datos.cliente,datos.bici,datos.horas,{ id: datos.id, entrada: datos.entrada});
+    } else {
+        reparacion = new Reparacion(datos.cliente,datos.bici,datos.horas,{ id: datos.id, entrada: datos.entrada });}
+
+    for (const pieza of datos.piezas) {
+      reparacion.anadirPieza(pieza.nombre, pieza.precio)
+    }
+
+    if (datos.estado === "en-taller") {
+      reparacion.empezar()
+    }
+
+    if (datos.estado === "lista") {
+      reparacion.empezar()
+      reparacion.terminar()
+    }
+
+  } catch (error) {
+    throw new Error("Error recuperando los datos desde json")
+  }
+  return reparacion
 }
 
 // ✍️ 4 · Las reparaciones guardadas en la clave "taller:reparaciones" (un array de datos planos), como INSTANCIAS.

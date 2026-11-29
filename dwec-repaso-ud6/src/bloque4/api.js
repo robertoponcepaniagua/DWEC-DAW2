@@ -115,5 +115,19 @@ export async function cargarCatalogo(url, pintar, { fetchFn = fetch, limite = 30
 //        Los que no son válidos (el constructor lanza) se saltan sin parar los demás.
 //        Si la petición falla, se rechaza (usa tu pedirJSON).
 export async function traerReparaciones(url, fetchFn = fetch) {
-  throw new Error("Sin hacer");
+  const array = []
+  const respuesta = await pedirJSON(url, fetchFn)
+  
+  for (const dato of respuesta) {
+    try {
+      if (dato.urgente) {
+        array.push(new ReparacionUrgente(dato.cliente, dato.bici, dato.horas, { id: dato.id, entrada: dato.entrada }));
+      } else {
+        array.push(new Reparacion(dato.cliente, dato.bici, dato.horas,  { id: dato.id , entrada: dato.entrada }));
+      }
+    } catch (error) {
+      continue
+    }
+  }
+  return array
 }
