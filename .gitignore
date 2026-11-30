@@ -1,0 +1,89 @@
+# =====================================
+# SISTEMA OPERATIVO
+# =====================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+.Trash-*
+.directory
+
+# =====================================
+# EDITORES E IDE
+# =====================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.history/
+
+# =====================================
+# PYTHON
+# =====================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# =====================================
+# DJANGO
+# =====================================
+*.sqlite3
+*.sqlite3-journal
+
+# =====================================
+# JAVASCRIPT / NODE.JS
+# =====================================
+node_modules/
+.npm/
+.eslintcache
+.parcel-cache/
+.vite/
+.next/
+.nuxt/
+
+# =====================================
+# SASS
+# =====================================
+.sass-cache/
+
+# =====================================
+# VARIABLES DE ENTORNO Y SECRETOS
+# =====================================
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+
+# =====================================
+# DOCKER / TRAEFIK
+# =====================================
+acme.json
+
+# =====================================
+# LOGS
+# =====================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =====================================
+# ARCHIVOS TEMPORALES
+# =====================================
+*.tmp
+*.temp
+*.bak
+*.old
+
+# =====================================
+# COBERTURA DE TESTS
+# =====================================
+coverage/
