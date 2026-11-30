@@ -8,6 +8,7 @@ export const PRECIO_HORA = 25;
 export class Reparacion {
   #estado
   #horas
+  #piezas
 
   static #siguienteId = 1;
 
@@ -35,7 +36,6 @@ export class Reparacion {
     }
 
     if (Number.isInteger(id)) {
-      Math.max(id, this.CONTADOR)
       this.id = id
       Reparacion.#siguienteId = Math.max(id + 1, Reparacion.#siguienteId)
     } else if (id === undefined) {
@@ -46,8 +46,10 @@ export class Reparacion {
     }
     this.cliente = cliente.trim()
     this.bici = bici.trim()
-    this.#horas = horas
-    this.entrada = entrada
+    this.horas = horas
+    this.entrada = entrada === undefined ? new Date() : new Date(entrada);
+    this.#estado = "pendiente"
+    this.#piezas = []
   }
 
   get horas() {
@@ -55,7 +57,7 @@ export class Reparacion {
   }
 
   set horas(horas) {
-    if (typeof horas !== "number" && Number.isNaN(horas)) {
+    if (typeof horas !== "number" || Number.isNaN(horas)) {
       throw new TypeError("Horas no validas")
     }
 
@@ -84,16 +86,45 @@ export class Reparacion {
     return this.#estado
   }
 
-  anadirPieza(nombre, precio) {
+  #validarPieza(nombre, precio) {
+    if (typeof nombre !== "string") {
+      throw new TypeError("Nomrbe no valido")
+    }
 
+    if (nombre.trim() === "") {
+      throw new TypeError("Nombre no valido")
+    }
+
+    if (typeof precio !== "number") {
+      throw new TypeError("Precio no valido")
+    }
+
+    if (precio < 0) {
+      throw new RangeError("Precio no valido")
+    }
+  }
+
+  anadirPieza(nombre, precio) {
+    // hay que aádir una pieza nueva con el nombre sin espacios en un array privado #piezas, la validacion va en un método privado #validarPieza
+    this.#validarPieza(nombre, precio)
+    // si la validación es correcta añadimos al array de piezas formateado
+    this.#piezas.push({"nombre": nombre.trim(), "precio": precio});
   }
 
   get piezas() {
-    throw new Error("Sin hacer");
+    return structuredClone(this.#piezas)
   }
 
   get total() {
-    throw new Error("Sin hacer");
+    // horas × PRECIO_HORA + la suma de los precios de las piezas
+    // redondeado a 2 decimales
+    let precio_total = this.#horas * PRECIO_HORA
+
+    for (const pieza of this.#piezas) {
+      precio_total += pieza.precio
+    }
+
+    return Number(precio_total.toFixed(2));
   }
 
   // ✍️ BLOQUE 4 · Herencia ────────────────────────────────────────────────────────
